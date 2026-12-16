@@ -1,0 +1,20 @@
+[Unit]
+Description=Refresh IPTV playlist and push it to the STB
+Documentation=https://github.com/zseagate/iptv-tivimate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=IPTV_UA=ExoPlayerLib/2.19.1
+Environment=IPTV_REFERER=auto
+Environment=IPTV_WORKERS=16
+Environment=IPTV_TIMEOUT=10,20
+Environment=IPTV_SEG_TIMEOUT=8,10
+Environment=IPTV_SKIP_NAMES=tvbs
+Environment=SYNC_REPO=1
+EnvironmentFile=@REPO@/playlist/box-dead.env
+ExecStart=@REPO@/deploy/iptv-refresh.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h

@@ -1,0 +1,14 @@
+[Unit]
+Description=Serve the filtered IPTV playlist over HTTP (LAN)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 按实际仓库路径修改 --directory（这里默认 ~/project/iptv/out）
+ExecStart=/usr/bin/python3 -m http.server 8899 --bind 0.0.0.0 --directory %h/project/iptv/out
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

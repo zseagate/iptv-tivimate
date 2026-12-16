@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+out/
+out-exo/
+tools/
+playlist/probe-cache.json
+playlist/report.txt
+playlist/verify-report.txt
+playlist/*.tmp
+lowend/live.txt
+apk/
+manifest.tsv
+checksums.sha256
