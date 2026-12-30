@@ -45,7 +45,7 @@ http://127.0.0.1:8099/iptv.m3u
 
 > 注：`freetv.fun` 在本网络被 DNS 污染/阻断，无法作为节目源使用。
 
-`playlist/merged.m3u`（2026-12-30 本地刷新，**947 频道**；探活阶段已剔除广告跳转台与录播/循环台）+ `best_sorted.m3u` + `box-dead.env`（死源清单）。
+`playlist/merged.m3u`（2026-12-30 本地刷新，**981 频道**；探活阶段已剔除广告跳转台与录播/循环台，保留春晚系列 34 路录播）+ `best_sorted.m3u` + `box-dead.env`（死源清单）。
 
 补充源（`zseagate/fnos-optimize` 综合直播）：
 - **BBC News**：`https://vs-hls-push-ww-live.akamaized.net/.../main.m3u8`（公网 akamaized 直连）
