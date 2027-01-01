@@ -35,7 +35,9 @@ Amlogic Meson8，~755MB RAM。这类"存量老盒子"的系统自带 SSL 是 Ope
 BOX=192.168.10.148:5555 ./deploy/iptv-push-lowend.sh
 ```
 
-流程：`gen_live.py` → `live.txt` → `adb push` 到盒子 `/sdcard/iptv/live.txt`。
+流程：`gen_live.py` → `live.txt` → `adb push` 到盒子 `/sdcard/iptv/live.txt`
+→ 清 Q 版直播缓存（`/data/data/com.github.tvbox.osc.jun/files/<md5(直播源地址)>`，
+经 `echo 'rm …' | su`；不删的话 App 会继续显示旧列表）。
 **只推直播源**，点播（MacCMS 源）在 4.1+ 里手工配一次，不经此脚本下发。
 
 ## 手动一次性配置

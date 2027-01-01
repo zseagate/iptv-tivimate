@@ -31,6 +31,19 @@ if "$ADB" -s "$BOX" shell "mkdir -p /sdcard/iptv" >/dev/null 2>&1 \
    && "$ADB" -s "$BOX" push "$WORK/live.txt" "$DST" >/dev/null; then
   ch="$(grep -c ',#genre#' "$WORK/live.txt" || true)"
   echo "[lowend] live.txt -> $BOX:$DST ($ch groups) $(date +%F_%T)"
+  # Q 版 caches the live list in its private dir as files/<md5(source URL)>;
+  # updating /sdcard/iptv/live.txt alone leaves the stale cache in place.
+  # Remove it (needs root via `echo ... | su`) so the next live-open reparses.
+  Q_PKG="${Q_PKG:-com.github.tvbox.osc.jun}"
+  Q_LIVE_URL="${Q_LIVE_URL:-clan://localhost/iptv/live.txt}"
+  h="$(printf '%s' "$Q_LIVE_URL" | md5sum | cut -d' ' -f1)"
+  old_h="$(printf '%s' 'http://127.0.0.1:8099/live.txt' | md5sum | cut -d' ' -f1)"
+  qdir="/data/data/$Q_PKG/files"
+  if "$ADB" -s "$BOX" shell "echo 'rm -f $qdir/$h $qdir/$old_h' | su" >/dev/null 2>&1; then
+    echo "[lowend] Q 版直播缓存已清 ($Q_PKG/files/${h:0:8}...), 下次进入直播自动重载"
+  else
+    echo "[lowend] WARN: 清 Q 版缓存失败 (su 不可用或包名不同, 可设 Q_PKG=); 仍显示旧列表时请重启 Q 版" >&2
+  fi
   # nudge Q 版 to reload live list on next open; never force-kill while watching
   "$ADB" -s "$BOX" shell 'am broadcast -a android.intent.action.MEDIA_MOUNTED -d "file:///sdcard/iptv" >/dev/null 2>&1 || true'
 else
